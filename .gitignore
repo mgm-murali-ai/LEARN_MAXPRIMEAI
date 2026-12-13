@@ -2,11 +2,13 @@ venv/
 .venv/
 .myVenv/
 .vscode/
+.winVenv/
+.linVenv/
 
 __pycache__/
 *.py[cod]
 *.pyc
 .env
 *.log
-data/processed/*.db
+RAG-WORKSHOP/data/processed/*.db
 .streamlit/secrets.toml
