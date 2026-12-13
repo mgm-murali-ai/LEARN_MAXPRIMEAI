@@ -27,7 +27,7 @@ from functools import lru_cache
 
 from sentence_transformers import SentenceTransformer
 
-# os.environ["USE_HUB_KERNELS"] = "NO"
+os.environ["USE_HUB_KERNELS"] = "NO"
 
 @lru_cache(maxsize=1)
 def get_model():
