@@ -1,8 +1,8 @@
-# MAXPRIME AI Knowledge Assistant
+# 🤖 MAXPRIME AI Knowledge Assistant
 
 A small Retrieval-Augmented Generation (RAG) app. Upload TXT, PDF or DOCX files and ask questions about them in a Streamlit web page. This is a learning prototype, not a production system.
 
-## How it works
+## 🔍 How it works
 
 ```text
 Upload -> extract text -> split into chunks -> embeddings -> SQLite
@@ -17,7 +17,7 @@ Question -> hybrid retrieval -> prompt with context -> LLM answer
 | Retrieval | `0.7 x cosine similarity + 0.3 x keyword overlap` |
 | Answer | Ollama (local) or an OpenAI-compatible API (cloud) |
 
-## Project layout
+## 📁 Project layout
 
 ```text
 RAG-WORKSHOP/
@@ -35,7 +35,7 @@ RAG-WORKSHOP/
     └── processed/                  # Database (created automatically)
 ```
 
-## Requirements
+## 📋 Requirements
 
 - Python 3 (developed on 3.15)
 - [Ollama](https://ollama.com) with the answer model:
@@ -46,7 +46,7 @@ ollama pull llama3.2:3b
 
 The embedding model is downloaded automatically on first use, so the first run needs internet access.
 
-## Setup
+## 🚀 Setup
 
 Run these from the project folder.
 
@@ -64,7 +64,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
-If Windows Smart App Control is on, see [Troubleshooting](#troubleshooting) before running.
+If Windows Smart App Control is on, see [Troubleshooting](#-troubleshooting) before running.
 
 ### Linux or WSL
 
@@ -86,7 +86,7 @@ streamlit run streamlit_app.py
 
 The first `pip` line installs the smaller CPU-only build of `torch`. From WSL, reaching an Ollama that runs on Windows needs `networkingMode=mirrored` under `[wsl2]` in `%USERPROFILE%\.wslconfig`.
 
-## Using the app
+## 💬 Using the app
 
 1. Open <http://localhost:8501>.
 2. In **Manage documents**, upload files and select **Process uploaded documents**. Uploading a file with the same name replaces it.
@@ -94,7 +94,7 @@ The first `pip` line installs the smaller CPU-only build of `torch`. From WSL, r
 
 Expand **Retrieved sources** to see which chunks were used and their scores.
 
-## Configuration
+## 🔑 Configuration
 
 | Environment variable | Purpose |
 |---|---|
@@ -107,7 +107,7 @@ Set keys as environment variables. Do not put them in the code.
 
 In cloud mode, your question and the retrieved document text are sent to that service. Ollama mode keeps them on your computer.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 ### "An Application Control policy has blocked this file"
 
@@ -137,7 +137,7 @@ The stored vectors came from a different embedding model. Upload your documents 
 
 Run commands from the project folder, not from inside `app`. Use module names without `.py`, for example `python -m app.retriever`.
 
-## Limitations
+## 🚧 Limitations
 
 - Every question compares against all stored chunks, so it suits small document sets.
 - The keyword score is simple word overlap, not BM25.
